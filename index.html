@@ -1,10 +1,10 @@
-
 <!DOCTYPE html>
 <html lang="fr">
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>IDEVIA - De l'idée à la réalisation</title>
+<title>IDEVIA</title>
+
 <style>
 body {
   margin: 0;
@@ -14,8 +14,14 @@ body {
   color: white;
   text-align: center;
 }
-h1 { color: #54d6bd; font-size: 42px; }
-p { color: #cbd5e1; line-height: 1.6; }
+h1 {
+  color: #54d6bd;
+  font-size: 42px;
+}
+p {
+  color: #cbd5e1;
+  line-height: 1.6;
+}
 input {
   width: 90%;
   padding: 15px;
@@ -33,29 +39,31 @@ button {
   font-weight: bold;
 }
 #resultat {
-  margin-top: 30px;
+  margin-top: 25px;
   text-align: left;
-  line-height: 1.8;
 }
-.etape {
+.tache {
   background: #1e293b;
   padding: 12px;
   margin: 10px 0;
-  border-radius: 10px;
+  border-radius: 8px;
 }
 </style>
 </head>
+
 <body>
 
 <h1>IDEVIA</h1>
 <h2>De l'idée à la réalisation.</h2>
 
 <p>Chaque grande réalisation commence par une idée.</p>
-<p>Écris ton idée. IDEVIA va t'aider à la transformer en projet.</p>
+<p>Écris ton idée. Nous allons la construire ensemble.</p>
 
 <input id="idee" type="text" placeholder="Quelle est ton idée ?">
+
 <br>
-<button onclick="ajouterIdee()">Construire mon projet</button>
+
+<button onclick="ajouterIdee()">Commencer mon projet</button>
 
 <div id="resultat"></div>
 
@@ -69,54 +77,16 @@ function ajouterIdee() {
     return;
   }
 
-  let etapes = [
-    "Définir clairement ton objectif.",
-    "Identifier les outils et les ressources nécessaires.",
-    "Découper le travail en petites missions.",
-    "Commencer par réaliser la première mission.",
-    "Vérifier les résultats et améliorer ton projet."
-  ];
-
-  const mot = idee.toLowerCase();
-
-  if (mot.includes("application") || mot.includes("site")) {
-    etapes = [
-      "Définir les fonctions de ton application ou de ton site.",
-      "Dessiner son apparence et ses différentes pages.",
-      "Choisir les outils pour le construire.",
-      "Créer une première version.",
-      "Tester et corriger les problèmes.",
-      "Préparer son lancement."
-    ];
-  } else if (mot.includes("musique") || mot.includes("chanson")) {
-    etapes = [
-      "Définir le style musical et le message.",
-      "Préparer les paroles et la mélodie.",
-      "Choisir une instrumentalisation adaptée.",
-      "Enregistrer une première version.",
-      "Écouter, corriger et améliorer.",
-      "Préparer la diffusion."
-    ];
-  } else if (mot.includes("commerce") || mot.includes("entreprise")) {
-    etapes = [
-      "Définir le produit ou le service.",
-      "Identifier les futurs clients.",
-      "Étudier les besoins et les coûts.",
-      "Préparer un petit lancement.",
-      "Trouver les premiers clients.",
-      "Améliorer l'activité."
-    ];
-  }
-
-  let contenu = "<h2>Ton plan de projet</h2>";
-  contenu += "<p><strong>Ton idée :</strong> " + idee.replace(/[&<>"']/g, "") + "</p>";
-
-  etapes.forEach((etape, index) => {
-    contenu += '<div class="etape">☐ Mission ' + (index + 1) + '<br>' + etape + '</div>';
-  });
-
-  contenu += "<p>Une étape après l'autre. Tu peux y arriver !</p>";
-  resultat.innerHTML = contenu;
+  resultat.innerHTML = `
+    <h3>Ton projet : ${idee}</h3>
+    <h3>Ton plan de départ</h3>
+    <div class="tache">1. Définir clairement ton objectif.</div>
+    <div class="tache">2. Identifier les outils et les ressources nécessaires.</div>
+    <div class="tache">3. Découper ton projet en petites tâches.</div>
+    <div class="tache">4. Commencer par la première tâche.</div>
+    <div class="tache">5. Suivre tes progrès chaque jour.</div>
+    <p>Première étape : croire en ton projet !</p>
+  `;
 }
 </script>
 
