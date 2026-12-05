@@ -1,0 +1,77 @@
+
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>IDEVIA - De l'idée à la réalisation</title>
+  <style>
+    body {
+      margin: 0;
+      padding: 25px;
+      font-family: Arial, sans-serif;
+      background: #101827;
+      color: white;
+      text-align: center;
+    }
+    h1 {
+      color: #54d6bd;
+      font-size: 38px;
+    }
+    p { color: #cbd5e1; }
+    input {
+      width: 90%;
+      padding: 14px;
+      margin: 15px 0;
+      border-radius: 8px;
+      border: none;
+      font-size: 16px;
+    }
+    button {
+      padding: 14px 25px;
+      background: #54d6bd;
+      border: none;
+      border-radius: 8px;
+      font-weight: bold;
+      font-size: 16px;
+    }
+    #resultat { margin-top: 25px; }
+  </style>
+</head>
+<body>
+
+  <h1>IDEVIA</h1>
+  <h2>De l'idée à la réalisation.</h2>
+
+  <p>Chaque grande réalisation commence par une idée.</p>
+  <p>Écris ton idée. Nous allons la construire ensemble.</p>
+
+  <input id="idee" type="text"
+    placeholder="Quelle est ton idée ?">
+
+  <br>
+  <button onclick="ajouterIdee()">
+    Commencer mon projet
+  </button>
+
+  <div id="resultat"></div>
+
+  <script>
+    function ajouterIdee() {
+      const idee = document.getElementById("idee").value.trim();
+
+      if (idee === "") {
+        alert("Écris d'abord ton idée !");
+        return;
+      }
+
+      document.getElementById("resultat").innerHTML =
+        "<h3>Ton idée est enregistrée sur cette page !</h3><p>" +
+        idee + "</p><p>Première étape : croire en ton projet.</p>";
+
+      document.getElementById("idee").value = "";
+    }
+  </script>
+
+</body>
+</html>
